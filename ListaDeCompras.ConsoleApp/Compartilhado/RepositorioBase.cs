@@ -10,16 +10,20 @@ public abstract class RepositorioBase<T> where T : EntidadeBase
         registros.Add(entidade);
     }
 
-    public bool Editar(string idSelecionado, T entidade)
+    public bool Editar(string idSelecionado, T entidadeAtualizada)
     {
         T? entidadeSelecionada = SelecionarPorId(idSelecionado);
 
         if (entidadeSelecionada == null)
             return false;
 
-        entidadeSelecionada.AtualizarDados(entidade);
+        entidadeSelecionada.AtualizarDados(entidadeAtualizada);
 
         return true;
+    }
+    public bool Excluir(T registro)
+    {
+        return registros.Remove(registro);
     }
 
     public bool Excluir(string idSelecionado)

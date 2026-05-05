@@ -1,12 +1,23 @@
 
 using ListaDeCompras.ConsoleApp.Compartilhado;
 using ListaDeCompras.ConsoleApp.ModCate;
+using ListaDeCompras.ConsoleApp.ModProducto;
 
 namespace ListaDeCompras.ConsoleApp;
 
 public class TelaPrincipal 
 {   
     private readonly RepositorioCategoria repositorioCategoria = new RepositorioCategoria();
+    private readonly RepositorioProducto repositorioProducto = new RepositorioProducto();
+
+    public TelaPrincipal()
+    {
+        Categoria categoria = new Categoria("Café", CorCategoria.Vermelha);
+        repositorioCategoria.Cadastrar(categoria);
+
+        Producto producto = new Producto("Nescafé Tradicional", "140 g", 24.00m, categoria);
+        repositorioProducto.Cadastrar(producto);
+    }
     public ITelaOpcoes? ApresentarMenuOpcoesPrincipal()
     {
         Console.Clear();
@@ -24,6 +35,9 @@ public class TelaPrincipal
 
         if(opcaoMenuPrincipal == "1")
             return new TelaCategoria(repositorioCategoria);
+        
+        if(opcaoMenuPrincipal == "2")
+            return new TelaProducto(repositorioProducto, repositorioCategoria);
         return null;
     }
 

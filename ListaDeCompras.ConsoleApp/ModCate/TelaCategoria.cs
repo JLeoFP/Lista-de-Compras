@@ -12,7 +12,7 @@ public class TelaCategoria : TelaBase<Categoria>, ITelaOpcoes, ITelaCrud
     public override void VisualizarTodos(bool deveExibirCabecalho)
     {
         if(deveExibirCabecalho)
-            ExibirCabecalho("Visualizacao de Categorias");
+            ExibirCabecalho("Visualização de Categorias");
         
  
         List<Categoria> categorias = repositorio.SelecionarTodos();
@@ -35,17 +35,17 @@ public class TelaCategoria : TelaBase<Categoria>, ITelaOpcoes, ITelaCrud
 
         foreach(Categoria c in categorias)
         { 
-            string corSelecionada = c.Cor;
+            CorCategoria corSelecionada = c.Cor;
 
-            if (corSelecionada == "Vermelho")
+           if (corSelecionada == CorCategoria.Vermelha)
                 Console.ForegroundColor = ConsoleColor.Red;
 
-            else if (corSelecionada == "Verde")
+            else if (corSelecionada == CorCategoria.Verde)
                 Console.ForegroundColor = ConsoleColor.Green;
 
-            else if (corSelecionada == "Azul")
-                Console.ForegroundColor = ConsoleColor.Blue;     
-
+            else if (corSelecionada == CorCategoria.Azul)
+                Console.ForegroundColor = ConsoleColor.Blue;
+                
             Console.WriteLine(
                 "{0, -7} | {1, -20} | {2, -10}",
                 c.Id, c.Nome, c.Cor
@@ -77,17 +77,15 @@ public class TelaCategoria : TelaBase<Categoria>, ITelaOpcoes, ITelaCrud
         Console.Write("Digite a cor da categoria: ");
         string cor = Console.ReadLine() ?? string.Empty;
 
-        string corPorExtenso;
+        CorCategoria corSelecionada = CorCategoria.Branca;
 
-        if (cor == "1")
-            corPorExtenso = "Vermelho";
-        else if (cor == "2")
-            corPorExtenso = "Azul";
+        if (cor == "2")
+            corSelecionada = CorCategoria.Vermelha;
         else if (cor == "3")
-            corPorExtenso = "Verde";
-        else
-            corPorExtenso = "Branco";
+            corSelecionada = CorCategoria.Verde;
+        else if (cor == "4")
+            corSelecionada = CorCategoria.Azul;
 
-        return new Categoria(nome, corPorExtenso);
+        return new Categoria(nome, corSelecionada);
     }
 }
