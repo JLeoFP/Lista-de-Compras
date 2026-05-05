@@ -4,7 +4,7 @@ using ListaDeCompras.ConsoleApp.ModCate;
 using ListaDeCompras.ConsoleApp.ModListaCompras;
 using ListaDeCompras.ConsoleApp.ModProducto;
 
-namespace ListaDeCompras.ConsoleApp;
+namespace ListaDeCompras.ConsoleApp.Utilidade;
 
 public class TelaPrincipal 
 {   
@@ -44,7 +44,8 @@ public class TelaPrincipal
         if(opcaoMenuPrincipal == "2")
             return new TelaProducto(repositorioProducto, repositorioCategoria);
         if(opcaoMenuPrincipal == "3")
-            return new TelaListaCompras(repositorioListaCompras);
+            return new TelaListaCompras(repositorioListaCompras, repositorioProducto);
+        
         return null;
     }
 

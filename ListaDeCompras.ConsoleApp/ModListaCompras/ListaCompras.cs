@@ -1,5 +1,6 @@
 
 using ListaDeCompras.ConsoleApp.Compartilhado;
+using ListaDeCompras.ConsoleApp.ModProducto;
 
 namespace ListaDeCompras.ConsoleApp.ModListaCompras;
 public class ListaCompras : EntidadeBase
@@ -7,7 +8,20 @@ public class ListaCompras : EntidadeBase
     public string Nome { get; private set; }
     public DateTime DataCriacao { get; private set; }
     public StatusListaCompras Status { get; private set; }
+    public List<ItemListaCompras> Itens { get; private set; } = new List<ItemListaCompras>();
+    public decimal TotalGasto
+    {
+        get
+        {
+            decimal totalGasto = 0;
 
+            foreach (ItemListaCompras item in Itens)
+                totalGasto += item.Preco;
+
+            return totalGasto;
+        }
+    }
+    
     public ListaCompras(string nome)
     {
         Nome = nome;
@@ -24,6 +38,27 @@ public class ListaCompras : EntidadeBase
     {
         Status = StatusListaCompras.Concluida;
     }
+    public void AdicionarItem(Producto producto, int quantidade)
+    {
+        ItemListaCompras item = new ItemListaCompras(producto, quantidade);
+
+        Itens.Add(item);
+    }
+
+    public bool RemoverItem(string idItem)
+    {
+        foreach (ItemListaCompras item in Itens)
+        {
+            if (item.Id == idItem)
+            {
+                Itens.Remove(item);
+                return true;
+            }
+        }
+
+        return false;
+    }
+
     public override void AtualizarDados(EntidadeBase entidadeAtualizada)
     {
         ListaCompras listaAtualizada = (ListaCompras)entidadeAtualizada;
