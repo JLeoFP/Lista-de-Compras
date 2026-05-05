@@ -1,6 +1,7 @@
 
 using ListaDeCompras.ConsoleApp.Compartilhado;
 using ListaDeCompras.ConsoleApp.ModCate;
+using ListaDeCompras.ConsoleApp.ModListaCompras;
 using ListaDeCompras.ConsoleApp.ModProducto;
 
 namespace ListaDeCompras.ConsoleApp;
@@ -9,7 +10,7 @@ public class TelaPrincipal
 {   
     private readonly RepositorioCategoria repositorioCategoria = new RepositorioCategoria();
     private readonly RepositorioProducto repositorioProducto = new RepositorioProducto();
-
+    private readonly RepositorioListaCompras repositorioListaCompras = new RepositorioListaCompras();
     public TelaPrincipal()
     {
         Categoria categoria = new Categoria("Café", CorCategoria.Vermelha);
@@ -17,7 +18,12 @@ public class TelaPrincipal
 
         Producto producto = new Producto("Nescafé Tradicional", "140 g", 24.00m, categoria);
         repositorioProducto.Cadastrar(producto);
-    }
+
+        ListaCompras listaCompras = new ListaCompras("Compra do mes");
+        repositorioListaCompras.Cadastrar(listaCompras);
+
+    }    
+
     public ITelaOpcoes? ApresentarMenuOpcoesPrincipal()
     {
         Console.Clear();
@@ -27,7 +33,6 @@ public class TelaPrincipal
         Console.WriteLine("1 - Gerenciar categorias");
         Console.WriteLine("2 - Gerenciar produtos");
         Console.WriteLine("3 - Gerenciar listas de compras");
-        Console.WriteLine("4 - Gerenciar itens de listas de compras");
         Console.WriteLine("S - Sair");
         Console.WriteLine("---------------------------------");
         Console.Write("> ");
@@ -38,6 +43,8 @@ public class TelaPrincipal
         
         if(opcaoMenuPrincipal == "2")
             return new TelaProducto(repositorioProducto, repositorioCategoria);
+        if(opcaoMenuPrincipal == "3")
+            return new TelaListaCompras(repositorioListaCompras);
         return null;
     }
 
