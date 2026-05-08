@@ -6,7 +6,7 @@ namespace ListaDeCompras.ConsoleApp.ModCate;
 
 public class TelaCategoria : TelaBase<Categoria>, ITelaOpcoes, ITelaCrud
 {   
-    public TelaCategoria(RepositorioCategoria repositorio) : base("Categoria", repositorio)
+    public TelaCategoria(RepositorioCategoriaEmMemoria repositorio) : base("Categoria", repositorio)
     {
     }
     public override void VisualizarTodos(bool deveExibirCabecalho)

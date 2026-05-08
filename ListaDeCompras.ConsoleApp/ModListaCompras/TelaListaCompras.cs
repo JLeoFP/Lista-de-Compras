@@ -6,9 +6,9 @@ namespace ListaDeCompras.ConsoleApp.ModListaCompras;
 
 public class TelaListaCompras : TelaBase<ListaCompras>, ITelaOpcoes, ITelaCrud
 {   
-    private readonly RepositorioProducto repositorioProducto;
+    private readonly RepositorioProductoEmMemoria repositorioProducto;
 
-    public TelaListaCompras(RepositorioListaCompras repositorioListaCompras, RepositorioProducto repositorioProducto) : base("Lista de Compras", repositorioListaCompras)
+    public TelaListaCompras(RepositorioListaComprasEmMemoria repositorioListaCompras, RepositorioProductoEmMemoria repositorioProducto) : base("Lista de Compras", repositorioListaCompras)
     {
         this.repositorioProducto = repositorioProducto;
     }

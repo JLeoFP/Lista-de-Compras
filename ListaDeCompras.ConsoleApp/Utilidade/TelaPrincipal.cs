@@ -8,9 +8,9 @@ namespace ListaDeCompras.ConsoleApp.Utilidade;
 
 public class TelaPrincipal 
 {   
-    private readonly RepositorioCategoria repositorioCategoria = new RepositorioCategoria();
-    private readonly RepositorioProducto repositorioProducto = new RepositorioProducto();
-    private readonly RepositorioListaCompras repositorioListaCompras = new RepositorioListaCompras();
+    private readonly RepositorioCategoriaEmMemoria repositorioCategoria = new RepositorioCategoriaEmMemoria();
+    private readonly RepositorioProductoEmMemoria repositorioProducto = new RepositorioProductoEmMemoria();
+    private readonly RepositorioListaComprasEmMemoria repositorioListaCompras = new RepositorioListaComprasEmMemoria();
     public TelaPrincipal()
     {
         Categoria categoria = new Categoria("Café", CorCategoria.Vermelha);

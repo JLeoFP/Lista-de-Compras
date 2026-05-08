@@ -1,5 +1,6 @@
 
 using ListaDeCompras.ConsoleApp.Compartilhado;
+using ListaDeCompras.ConsoleApp.Compartilhado.Memoria;
 using ListaDeCompras.ConsoleApp.Utilidade;
 
 namespace ListaDeCompras.ConsoleApp;
@@ -7,9 +8,9 @@ namespace ListaDeCompras.ConsoleApp;
 public abstract class TelaBase<T> where T : EntidadeBase
 {
     protected string nomeEntidade;
-    protected RepositorioBase<T> repositorio;
+    protected RepositorioBaseEmMemoria<T> repositorio;
 
-    protected TelaBase(string nomeEntidade, RepositorioBase<T> repositorio)
+    protected TelaBase(string nomeEntidade, RepositorioBaseEmMemoria<T> repositorio)
     {
         this.nomeEntidade = nomeEntidade;
         this.repositorio = repositorio;
