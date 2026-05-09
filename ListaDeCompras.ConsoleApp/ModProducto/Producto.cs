@@ -6,10 +6,15 @@ namespace ListaDeCompras.ConsoleApp.ModProducto;
 
 public class Producto : EntidadeBase
 {
-    public string Nome { get; private set; }
-    public string UnidadeMedida { get; private set; }
-    public decimal PrecoAprox { get; private set; }
-    public Categoria Categoria { get; private set; }
+    public string Nome { get;  set; }
+    public string UnidadeMedida { get;  set; }
+    public decimal PrecoAprox { get;  set; }
+    public Categoria Categoria { get;  set; }
+
+    public Producto()
+    {
+        
+    }
 
     public Producto(string nome, string unidadeMedida, decimal precoAprox,Categoria categoria)
     {
